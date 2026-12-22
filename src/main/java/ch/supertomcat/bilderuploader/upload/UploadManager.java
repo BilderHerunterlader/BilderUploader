@@ -487,7 +487,7 @@ public class UploadManager implements QueueTaskFactory<UploadFile, FileUploadRes
 
 			HttpEntity entity = response.getEntity();
 			if (entity != null) {
-				page = EntityUtils.toString(entity);
+				page = EntityUtils.toString(entity, Integer.MAX_VALUE);
 			} else {
 				page = "";
 			}
@@ -551,7 +551,7 @@ public class UploadManager implements QueueTaskFactory<UploadFile, FileUploadRes
 
 			HttpEntity entity = response.getEntity();
 			if (entity != null) {
-				page = EntityUtils.toString(entity);
+				page = EntityUtils.toString(entity, Integer.MAX_VALUE);
 			} else {
 				page = "";
 			}
@@ -618,7 +618,7 @@ public class UploadManager implements QueueTaskFactory<UploadFile, FileUploadRes
 
 				HttpEntity entity = response.getEntity();
 				if (entity != null) {
-					page = EntityUtils.toString(entity);
+					page = EntityUtils.toString(entity, Integer.MAX_VALUE);
 				} else {
 					page = "";
 				}

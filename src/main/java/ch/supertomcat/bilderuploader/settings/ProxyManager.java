@@ -5,7 +5,7 @@ import org.apache.hc.client5.http.auth.Credentials;
 import org.apache.hc.client5.http.auth.UsernamePasswordCredentials;
 import org.apache.hc.client5.http.config.ConnectionConfig;
 import org.apache.hc.client5.http.config.RequestConfig;
-import org.apache.hc.client5.http.impl.DefaultHttpRequestRetryStrategy;
+import org.apache.hc.client5.http.impl.DefaultRequestRetryStrategy;
 import org.apache.hc.client5.http.impl.auth.BasicCredentialsProvider;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.apache.hc.client5.http.impl.classic.HttpClientBuilder;
@@ -148,8 +148,8 @@ public class ProxyManager {
 			clientBuilder.setProxy(proxy);
 		}
 
-		DefaultHttpRequestRetryStrategy retryStrategy = new DefaultHttpRequestRetryStrategy(0, TimeValue.ofSeconds(1L));
-		clientBuilder.setRetryStrategy(retryStrategy);
+		DefaultRequestRetryStrategy retryStrategy = new DefaultRequestRetryStrategy(0, TimeValue.ofSeconds(1L));
+		clientBuilder.setRequestRetryStrategy(retryStrategy);
 
 		clientBuilder.setDefaultRequestConfig(getDefaultRequestConfigBuilder().build());
 	}
